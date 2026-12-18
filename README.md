@@ -40,9 +40,24 @@ Basic core banking REST API built with Java 25, Spring Boot 4, and PostgreSQL. H
 
 ## Running Locally
 
-Create a PostgreSQL database and update `src/main/resources/application.properties`:
+Create a PostgreSQL database (`banking_db`), check `src/main/resources/application.properties`, and set your password via the `DB_PASSWORD` environment variable:
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/banking_db
 spring.datasource.username=postgres
-spring.datasource.password=your_password
+spring.datasource.password=${DB_PASSWORD:your_password}
+```
+
+Start the app:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+
+Run tests:
+
+```bash
+./mvnw test
+```
